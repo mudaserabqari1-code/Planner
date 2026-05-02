@@ -4,9 +4,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daily Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        #planner {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .time-slot {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+        .time-slot input {
+            width: 70%;
+            padding: 5px;
+        }
+        .time-slot button {
+            padding: 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .time-slot button:hover {
+            background-color: #0056b3;
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to the Daily Planner App</h1>
-    <p>Your plans for the day will be displayed here!</p>
+    <div id="planner">
+        <h1>Daily Planner</h1>
+        <div id="time-slots">
+            <div class="time-slot">
+                <input type="text" placeholder="Enter your task...">
+                <button>Add</button>
+            </div>
+            <!-- More time slots can be added here -->
+        </div>
+    </div>
+    <script>
+        const addButton = document.querySelector('button');
+        addButton.addEventListener('click', () => {
+            const input = document.querySelector('input');
+            if (input.value) {
+                const newSlot = document.createElement('div');
+                newSlot.classList.add('time-slot');
+                newSlot.innerHTML = `<input type='text' value='${input.value}' readonly> <button>Remove</button>`;
+                document.getElementById('time-slots').appendChild(newSlot);
+                input.value = '';
+            }
+        });
+    </script>
 </body>
 </html>
